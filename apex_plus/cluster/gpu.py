@@ -12,6 +12,7 @@ class GPUType(enum.Enum):
     # A100_80GB = enum.auto()
     V100_PCIE_16GB = enum.auto()
     H100_SXM_80GB = enum.auto()
+    H800_SXM_80GB = enum.auto()
     H200_SXM_141GB = enum.auto()
 
 
@@ -21,6 +22,7 @@ _GPU_REGISTRY = {
     # "A100-80GB": GPUType.A100_80GB,
     "V100-PCIE-16GB": GPUType.V100_PCIE_16GB,
     "H100-SXM-80GB": GPUType.H100_SXM_80GB,
+    "H800-SXM-80GB": GPUType.H800_SXM_80GB,
     "H200-SXM-141GB": GPUType.H200_SXM_141GB,
 }
 
@@ -30,6 +32,7 @@ _GPU_TYPE_TO_MEMORY_GB = {
     # GPUType.A100_80GB: 80 * _GB,
     GPUType.V100_PCIE_16GB: 16 * _GB,
     GPUType.H100_SXM_80GB: 80 * _GB,
+    GPUType.H800_SXM_80GB: 80 * _GB,
     GPUType.H200_SXM_141GB: 141 * _GB,
 }
 
@@ -39,6 +42,7 @@ _GPU_TYPE_TO_TOPOLOGY = {
     # GPUType.A100_80GB: "nvlink",
     GPUType.V100_PCIE_16GB: "pcie",
     GPUType.H100_SXM_80GB: "nvlink",
+    GPUType.H800_SXM_80GB: "nvlink",
     GPUType.H200_SXM_141GB: "nvlink",
 }
 
@@ -48,6 +52,14 @@ _GPU_PEAK_FLOPS = {
         DTYPE.FLOAT16: 14e12,
     },
     GPUType.H100_SXM_80GB: {
+        DTYPE.FLOAT32: 67e12,
+        DTYPE.FLOAT16: 1979e12,
+        DTYPE.FLOAT8: 3958e12,
+    },
+    # H800 uses the H100 compute/memory constants as the nearest in-tree
+    # Hopper proxy. H800-specific execution and communication costs should
+    # come from profile/comp/H800-SXM-80GB and profile/comm/H800-SXM-80GB.
+    GPUType.H800_SXM_80GB: {
         DTYPE.FLOAT32: 67e12,
         DTYPE.FLOAT16: 1979e12,
         DTYPE.FLOAT8: 3958e12,
@@ -62,6 +74,7 @@ _GPU_PEAK_FLOPS = {
 _GPU_PEAK_MEM_BANDWIDTH = {
     GPUType.V100_PCIE_16GB: 900e9,
     GPUType.H100_SXM_80GB: 3.35e12,
+    GPUType.H800_SXM_80GB: 3.35e12,
     GPUType.H200_SXM_141GB: 4.8e12,
 }
 

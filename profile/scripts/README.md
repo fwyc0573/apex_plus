@@ -26,7 +26,7 @@ ray status
 
 ```bash
 python gemm.py \
-  --gpu <GPU name (e.g., V100-PCIE-16GB)> \
+  --gpu <GPU name (e.g., V100-PCIE-16GB, H100-SXM-80GB, H800-SXM-80GB)> \
   --num-gpus <total number of GPUs in the Ray cluster> \
   --dtype <data type (e.g., half)>
 ```
@@ -35,7 +35,7 @@ python gemm.py \
 
 ```bash
 python mha.py \
-  --gpu <GPU name (e.g., V100-PCIE-16GB)> \
+  --gpu <GPU name (e.g., V100-PCIE-16GB, H100-SXM-80GB, H800-SXM-80GB)> \
   --num-gpus <total number of GPUs in the Ray cluster> \
   --dtype <data type (e.g., half)>
 ```

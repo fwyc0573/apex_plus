@@ -472,7 +472,10 @@ if __name__ == "__main__":
         "--debug", action="store_true", help="Print nccl debug information"
     )
     parser.add_argument(
-        "--gpu", type=str, required=True, choices=["V100-PCIE-16GB", "H100-SXM-80GB"]
+        "--gpu",
+        type=str,
+        required=True,
+        choices=["V100-PCIE-16GB", "H100-SXM-80GB", "H800-SXM-80GB"],
     )
     parser.add_argument("--dtype", type=str, default="half", choices=["half", "float"])
     args = parser.parse_args()

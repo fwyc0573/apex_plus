@@ -16,7 +16,7 @@ import time
 
 NUM_WARMUP = 5
 
-H: Number of attention heads up to 128.
+# H: Number of attention heads up to 128.
 H = [1, 2, 4, 8, 16, 24, 32, 40, 48, 52, 64, 96, 128]
 # D: Head dimension.
 D = [64, 80, 96, 128, 112, 256]
@@ -228,7 +228,7 @@ def main(gpu: str, num_gpus: int, dtype: str, attention: str):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--gpu", type=str, required=True,
-                        choices=["V100-PCIE-16GB","H100-SXM-80GB"])
+                        choices=["V100-PCIE-16GB","H100-SXM-80GB","H800-SXM-80GB"])
     parser.add_argument("--num-gpus", type=int, required=True)
     parser.add_argument("--dtype", type=str, default="half",
                         choices=["half", "float"])

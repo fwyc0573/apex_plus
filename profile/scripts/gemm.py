@@ -238,7 +238,10 @@ def main(gpu: str, num_gpus: int, dtype: str):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--gpu", type=str, required=True, choices=["V100-PCIE-16GB", "H100-SXM-80GB"]
+        "--gpu",
+        type=str,
+        required=True,
+        choices=["V100-PCIE-16GB", "H100-SXM-80GB", "H800-SXM-80GB"],
     )
     parser.add_argument("--num-gpus", type=int, required=True)
     parser.add_argument("--dtype", type=str, default="half", choices=["half", "float"])

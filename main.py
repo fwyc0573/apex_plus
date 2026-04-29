@@ -29,6 +29,8 @@ SHORTCUT = {
     "mixtral-8x22b-local": "./apex_plus/models/mixtral8x22b_config.json",
     "mixtral-8x22b": "mistral-community/Mixtral-8x22B-v0.1-AWQ",
     "llama3.1-70b": "./apex_plus/models/llama3.1_70b_config.json",
+    "llama3.1-8b-local": "./apex_plus/models/llama3.1_8b_config.json",
+    "qwen3-a3b-30b-moe-local": "./apex_plus/models/qwen3_a3b_30b_moe_config.json",
 }
 
 
@@ -126,7 +128,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--gpu",
         type=str,
-        choices=["V100-PCIE-16GB", "H100-SXM-80GB","H200-SXM-141GB",],
+        choices=[
+            "V100-PCIE-16GB",
+            "H100-SXM-80GB",
+            "H800-SXM-80GB",
+            "H200-SXM-141GB",
+        ],
         default="H100-SXM-80GB",
     )
     parser.add_argument("--frequency", type=int, choices=[0, 810, 1980], default=0)
