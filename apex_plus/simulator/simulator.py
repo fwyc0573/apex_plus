@@ -334,7 +334,7 @@ class Simulator:
         ]
         if any(avail_mem < 0 for avail_mem in available_memories):
             # Invalid.
-            return None
+            return None, None
         min_available_memory = min(available_memories) + WORKSPACE
         param_size = max(param_sizes)
 
@@ -346,8 +346,14 @@ class Simulator:
             else stage_schedule.get_kv_token_size_per_device(self.dtype["kv"])
         )
 
+        kv_limited_devices = [
+            i for i, kv_token_size in enumerate(kv_token_sizes) if kv_token_size > 0
+        ]
+        if not kv_limited_devices:
+            # Invalid decoder plan: no device owns attention KV-cache state.
+            return None, None
         max_num_tokens = min(
-            int(available_memories[i] // kv_token_sizes[i]) for i in range(num_devices)
+            int(available_memories[i] // kv_token_sizes[i]) for i in kv_limited_devices
         )
         # Evenly partition the KV cache for each stage.
         max_num_tokens_per_stage = max_num_tokens // num_stages
@@ -847,6 +853,12 @@ class Simulator:
             hidden_size = self.model.hidden_size
             # Resharding.
             for comm in stage_schedule.reshard_comms[i]:
+                if comm.num_devices <= 1:
+                    # COMM_SKIP: collective not needed when num_devices <= 1
+                    # (no cross-device communication to model).
+                    execution_time.append(0.0)
+                    execution_energy.append(0.0)
+                    continue
                 if comm.num_devices < cluster_size_per_node:
                     num_nodes = 1
                     num_devices_per_node = comm.num_devices

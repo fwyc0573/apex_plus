@@ -141,6 +141,11 @@ class SearchEngine:
                             # Unsupported combination of cell schedules. Skip.
                             break
                         comm = get_reshard_comm(c1, c2)
+                        if any(c.num_devices < 1 for c in comm):
+                            # Invalid resharding surface (e.g. integer division
+                            # in MoE template transitions can otherwise create
+                            # AllGather(0), which has no physical meaning).
+                            break
                         reshard_comms.append(comm)
                     if len(reshard_comms) != num_cells_per_block:
                         # Unsupported combination of cell schedules. Skip.
